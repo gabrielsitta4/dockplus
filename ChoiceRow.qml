@@ -4,6 +4,7 @@ import qs.Commons
 Column {
   id: row
 
+  property var dock: null
   property string label: ""
   property var options: []
   property string current: ""
@@ -17,12 +18,13 @@ Column {
     textFormat: Text.PlainText
     text: row.label
     color: Color.popups.text
-    font.family: Style.fontFamily
+    font.family: row.dock ? row.dock.fontFamily : Style.fontFamily
     font.pixelSize: Style.fontPx(1)
   }
 
   ChoiceChips {
     width: parent.width
+    dock: row.dock
     options: row.options
     current: row.current
     stacked: row.stacked

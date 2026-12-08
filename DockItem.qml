@@ -69,7 +69,13 @@ DockSlot {
     } })
 
     var keep = []
-    if (dock.config.isPinned(appKey))
+    if (dock.styled && (entry || dock.config.isPinned(appKey))) {
+      var pinned = dock.config.isPinned(appKey)
+      keep.push({ label: dock.tr("keepInDock"), checked: pinned, run: function() {
+        if (pinned) item.dock.config.unpin(item.appKey)
+        else item.dock.config.pin(item.appKey)
+      } })
+    } else if (dock.config.isPinned(appKey))
       keep.push({ label: dock.tr("unpin"), run: function() { item.dock.config.unpin(item.appKey) } })
     else if (entry)
       keep.push({ label: dock.tr("pin"), run: function() { item.dock.config.pin(item.appKey) } })
@@ -184,7 +190,7 @@ DockSlot {
       anchors.centerIn: parent
       text: !item.badge ? "" : item.badge.count > 99 ? "99+" : String(item.badge.count)
       color: Color.bar.background
-      font.family: Style.fontFamily
+      font.family: item.dock.fontFamily
       font.pixelSize: Style.fontPx(0.8)
       font.bold: true
     }
@@ -218,10 +224,12 @@ DockSlot {
     verticalItemAlignment: Grid.AlignVCenter
 
     Repeater {
-      model: item.indicators
+      model: item.dock.styled && item.dock.config.indicatorStyle === "default" && item.indicators.length > 0
+        ? [item.indicators.every(function(state) { return state === "minimized" }) ? "minimized" : "open"]
+        : item.indicators
       Rectangle {
         required property string modelData
-        readonly property string style: item.dock.config.indicatorStyle
+        readonly property string style: item.dock.styled && item.dock.config.indicatorStyle === "default" ? "dots" : item.dock.config.indicatorStyle
         readonly property int along: style === "dots" ? 4
           : style === "dashes" ? Math.round(item.host.iconSize * 0.2)
           : style === "segments" ? Math.floor((item.host.iconSize * 0.6 - 3 * (item.indicators.length - 1)) / item.indicators.length)
@@ -231,8 +239,8 @@ DockSlot {
         width: item.host.vertical ? across : along
         height: item.host.vertical ? along : across
         radius: across / 2
-        color: modelData === "focused" ? Color.accent
-          : Util.alpha(Color.bar.text, modelData === "minimized" ? 0.45 : 0.7)
+        color: modelData === "focused" && !item.dock.styled ? Color.accent
+          : Util.alpha(Color.bar.text, modelData === "minimized" ? (item.dock.styled ? 0.35 : 0.45) : item.dock.styled ? 0.85 : 0.7)
       }
     }
   }

@@ -11,6 +11,7 @@ Item {
   readonly property string configPath: configDir + "/config.json"
 
   readonly property var defaults: ({
+    dockplusStyle: true,
     autohide: true,
     iconSize: 48,
     monitor: "",
@@ -51,6 +52,7 @@ Item {
   readonly property int minIconSize: 24
   readonly property int maxIconSize: 96
 
+  readonly property bool dockplusStyle: adapter.dockplusStyle
   readonly property bool autohide: adapter.autohide
   readonly property int iconSize: Math.max(minIconSize, Math.min(maxIconSize, adapter.iconSize))
   readonly property string monitor: adapter.monitor
@@ -110,6 +112,7 @@ Item {
   readonly property var pinned: order.filter(function(token) { return !root.isSpecial(token) })
   readonly property var folders: order.filter(function(token) { return root.isFolder(token) })
 
+  function setDockplusStyle(value) { adapter.dockplusStyle = value === true }
   function setAutohide(value) { adapter.autohide = value === true }
   function setIconSize(value) { adapter.iconSize = Math.max(minIconSize, Math.min(maxIconSize, Math.round(value))) }
   function setMonitor(name) { adapter.monitor = String(name || "") }
@@ -209,6 +212,7 @@ Item {
 
     JsonAdapter {
       id: adapter
+      property bool dockplusStyle: root.defaults.dockplusStyle
       property bool autohide: root.defaults.autohide
       property int iconSize: root.defaults.iconSize
       property string monitor: root.defaults.monitor

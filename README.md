@@ -77,7 +77,7 @@ Other commands: `omarchy-shell dockplus settings`, `activate <N>`, `pin <appId>`
 
 Stored in `~/.config/dockplus/config.json` and edited by the settings window, which also restores the defaults (the dock order stays):
 
-- Appearance: `iconSize`, `backgroundOpacity`, `indicatorStyle`, `panelMode`, `blur`.
+- Appearance: `dockplusStyle` (on by default: rounded shapes, the system font and switches, segmented choices and a check mark menu; off goes back to the plain theme look), `iconSize`, `backgroundOpacity`, `indicatorStyle`, `panelMode`, `blur`.
 - Position: `position`, `monitor`, `autohide`, `isolateMonitors`, `isolateWorkspaces`.
 - Behavior: `clickAction` (`smart`, `cycle`, `launch`), `middleClick` (`newWindow`, `close`, `minimize`), `scrollAction` (`cycle`, `none`), `folderClick` (`stack`, `open`), `previewOnHover`, `previewDelay`, `superNumbers`, `hideWhileRecording`.
 - Animations: `animations`, `animationSpeed`, `revealStyle` (`slide`, `fade`, `none`), `hoverZoom`, `launchBounce`, `urgentWiggle`, `showDelay`, `hideDelay`.

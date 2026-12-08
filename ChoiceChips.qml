@@ -1,50 +1,75 @@
 import QtQuick
 import qs.Commons
 
-Flow {
+Item {
   id: chips
 
+  property var dock: null
   property var options: []
   property string current: ""
   property bool stacked: false
 
+  readonly property bool styled: dock !== null && dock.styled
+  readonly property bool segmented: styled && !stacked && options.length <= 4
+  readonly property string fontFamily: dock ? dock.fontFamily : Style.fontFamily
+
   signal chosen(string value)
 
-  spacing: 8
+  implicitHeight: flow.implicitHeight + (segmented ? 4 : 0)
 
-  Repeater {
-    model: chips.options.length
+  Rectangle {
+    visible: chips.segmented
+    anchors.fill: parent
+    radius: 8
+    color: Util.alpha(Color.popups.text, 0.12)
+  }
 
-    Rectangle {
-      id: chip
-      required property int index
-      readonly property var option: chips.options[index]
-      readonly property bool selected: chips.current === option.value
+  Flow {
+    id: flow
+    x: chips.segmented ? 2 : 0
+    y: chips.segmented ? 2 : 0
+    width: chips.width - x * 2
+    spacing: chips.segmented ? 0 : 8
 
-      width: chips.stacked ? chips.width : chipLabel.implicitWidth + 24
-      height: chipLabel.implicitHeight + 14
-      radius: Style.cornerRadius
-      color: selected ? Util.alpha(Color.accent, 0.22)
-        : chipMouse.containsMouse ? Util.alpha(Color.popups.text, 0.08) : "transparent"
-      border.width: 1
-      border.color: selected ? Color.accent : Util.alpha(Color.popups.text, 0.3)
+    Repeater {
+      model: chips.options.length
 
-      Text {
-        id: chipLabel
-        textFormat: Text.PlainText
-        x: chips.stacked ? 12 : Math.round((parent.width - width) / 2)
-        anchors.verticalCenter: parent.verticalCenter
-        text: chip.option.label
-        color: Color.popups.text
-        font.family: Style.fontFamily
-        font.pixelSize: Style.fontPx(1)
-      }
+      Rectangle {
+        id: chip
+        required property int index
+        readonly property var option: chips.options[index]
+        readonly property bool selected: chips.current === option.value
 
-      MouseArea {
-        id: chipMouse
-        anchors.fill: parent
-        hoverEnabled: true
-        onClicked: chips.chosen(chip.option.value)
+        width: chips.segmented ? flow.width / chips.options.length
+          : chips.stacked ? flow.width : chipLabel.implicitWidth + 24
+        height: chips.segmented ? 26 : chipLabel.implicitHeight + 14
+        radius: chips.segmented ? 6 : chips.styled ? 8 : Style.cornerRadius
+        color: chips.segmented
+          ? (selected ? Util.alpha(Color.popups.text, 0.24) : "transparent")
+          : selected ? Util.alpha(Color.accent, 0.22)
+          : chipMouse.containsMouse ? Util.alpha(Color.popups.text, 0.08) : "transparent"
+        border.width: chips.segmented ? 0 : 1
+        border.color: selected ? Color.accent : Util.alpha(Color.popups.text, 0.3)
+
+        Text {
+          id: chipLabel
+          textFormat: Text.PlainText
+          x: chips.stacked ? 12 : Math.round((parent.width - width) / 2)
+          anchors.verticalCenter: parent.verticalCenter
+          width: Math.min(implicitWidth, parent.width - 8)
+          elide: Text.ElideRight
+          text: chip.option.label
+          color: Color.popups.text
+          font.family: chips.fontFamily
+          font.pixelSize: chips.segmented ? Style.fontPx(0.9) : Style.fontPx(1)
+        }
+
+        MouseArea {
+          id: chipMouse
+          anchors.fill: parent
+          hoverEnabled: true
+          onClicked: chips.chosen(chip.option.value)
+        }
       }
     }
   }

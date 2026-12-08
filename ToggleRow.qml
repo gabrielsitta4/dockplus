@@ -4,9 +4,13 @@ import qs.Commons
 Item {
   id: row
 
+  property var dock: null
   property string label: ""
   property string hint: ""
   property bool checked: false
+
+  readonly property bool styled: dock !== null && dock.styled
+  readonly property string fontFamily: dock ? dock.fontFamily : Style.fontFamily
 
   signal toggled(bool value)
 
@@ -21,7 +25,7 @@ Item {
       textFormat: Text.PlainText
       text: row.label
       color: Color.popups.text
-      font.family: Style.fontFamily
+      font.family: row.fontFamily
       font.pixelSize: Style.fontPx(1)
     }
 
@@ -31,7 +35,7 @@ Item {
       width: parent.width
       text: row.hint
       color: Util.alpha(Color.popups.text, 0.6)
-      font.family: Style.fontFamily
+      font.family: row.fontFamily
       font.pixelSize: Style.fontPx(0.9)
       wrapMode: Text.WordWrap
     }
@@ -40,19 +44,19 @@ Item {
   Rectangle {
     anchors.right: parent.right
     anchors.verticalCenter: parent.verticalCenter
-    width: 44
-    height: 24
-    radius: Math.min(12, Style.cornerRadius + 2)
+    width: row.styled ? 36 : 44
+    height: row.styled ? 22 : 24
+    radius: row.styled ? height / 2 : Math.min(12, Style.cornerRadius + 2)
     color: row.checked ? Color.accent : Util.alpha(Color.popups.text, 0.2)
     Behavior on color { ColorAnimation { duration: 120 } }
 
     Rectangle {
-      width: 18
-      height: 18
-      y: 3
-      x: row.checked ? parent.width - width - 3 : 3
-      radius: Math.min(9, Style.cornerRadius)
-      color: Color.popups.background
+      width: row.styled ? 18 : 18
+      height: width
+      y: (parent.height - height) / 2
+      x: row.checked ? parent.width - width - y : y
+      radius: row.styled ? width / 2 : Math.min(9, Style.cornerRadius)
+      color: row.styled ? "#ffffff" : Color.popups.background
       Behavior on x { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
 

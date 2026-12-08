@@ -421,7 +421,7 @@ PanelWindow {
       opacity: win.shown || slides ? 1 : 0
       width: win.vertical ? win.panelThickness : win.panelMode ? content.width : strip.implicitWidth + win.panelPadding * 2
       height: !win.vertical ? win.panelThickness : win.panelMode ? content.height : strip.implicitHeight + win.panelPadding * 2
-      radius: win.panelMode ? 0 : Style.cornerRadius
+      radius: win.panelMode ? 0 : win.dock.radius(22)
       color: Util.alpha(Color.bar.background, win.dock.config.backgroundOpacity / 100)
       border.width: win.borderWidth
       border.color: Color.popups.border
@@ -523,7 +523,7 @@ PanelWindow {
         width: Math.min(implicitWidth, 340)
         text: win.hoveredItem ? win.hoveredItem.label : ""
         color: Color.tooltip.text
-        font.family: Style.fontFamily
+        font.family: win.dock.fontFamily
         font.pixelSize: Style.fontPx(1)
         elide: Text.ElideRight
         maximumLineCount: 1
@@ -549,9 +549,9 @@ PanelWindow {
       visible: win.previewOpen
       x: win.popupX(width, win.previewCenter)
       y: win.popupY(height, win.previewCenter)
-      width: previewGrid.implicitWidth + 16
-      height: previewGrid.implicitHeight + 16
-      radius: Style.cornerRadius
+      width: previewGrid.implicitWidth + (win.dock.styled ? 24 : 16)
+      height: previewGrid.implicitHeight + (win.dock.styled ? 24 : 16)
+      radius: win.dock.radius(16)
       color: Color.popups.background
       border.width: win.borderWidth
       border.color: Color.popups.border
@@ -560,7 +560,7 @@ PanelWindow {
         id: previewGrid
         anchors.centerIn: parent
         columns: win.vertical ? 1 : Math.max(1, preview.count)
-        spacing: 8
+        spacing: win.dock.styled ? 12 : 8
 
         Repeater {
           model: ScriptModel { values: win.previewWindows }
@@ -606,9 +606,9 @@ PanelWindow {
       visible: win.menuOpen
       x: win.popupX(width, win.menuCenter)
       y: win.popupY(height, win.menuCenter)
-      width: menuColumn.implicitWidth + 8
-      height: menuColumn.implicitHeight + 8
-      radius: Style.cornerRadius
+      width: menuColumn.implicitWidth + (win.dock.styled ? 10 : 8)
+      height: menuColumn.implicitHeight + (win.dock.styled ? 10 : 8)
+      radius: win.dock.radius(12)
       color: Color.popups.background
       border.width: win.borderWidth
       border.color: Color.popups.border
@@ -624,11 +624,12 @@ PanelWindow {
             id: menuRow
             required property int index
             readonly property var entry: win.menuEntries[index] || ({})
+            readonly property bool hot: menuMouse.containsMouse && !entry.separator && !entry.info && !entry.buttons
 
             width: 230
-            height: entry.separator ? 9 : entry.buttons ? 38 : menuLabel.implicitHeight + 14
-            radius: Style.cornerRadius
-            color: menuMouse.containsMouse && !entry.separator && !entry.info && !entry.buttons ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+            height: entry.separator ? 9 : entry.buttons ? 38 : menuLabel.implicitHeight + (win.dock.styled ? 10 : 14)
+            radius: win.dock.radius(5)
+            color: !hot ? "transparent" : win.dock.styled ? Color.accent : Util.alpha(Color.popups.text, 0.1)
 
             Rectangle {
               visible: menuRow.entry.separator === true
@@ -682,11 +683,25 @@ PanelWindow {
               textFormat: Text.PlainText
               visible: menuRow.entry.separator !== true && !menuRow.entry.buttons
               anchors.verticalCenter: parent.verticalCenter
-              x: 14
+              x: win.dock.styled ? 10 : 14
               width: parent.width - 28
               elide: Text.ElideRight
               text: menuRow.entry.label || ""
-              color: menuRow.entry.info ? Util.alpha(Color.popups.text, 0.6) : Color.popups.text
+              color: menuRow.entry.info ? Util.alpha(Color.popups.text, 0.6)
+                : menuRow.hot && win.dock.styled ? win.dock.onAccent : Color.popups.text
+              font.family: win.dock.fontFamily
+              font.pixelSize: menuRow.entry.info && win.dock.styled ? Style.fontPx(0.85) : Style.fontPx(1)
+              font.bold: menuRow.entry.info === true && win.dock.styled
+            }
+
+            Text {
+              visible: menuRow.entry.checked === true
+              textFormat: Text.PlainText
+              anchors.right: parent.right
+              anchors.rightMargin: 10
+              anchors.verticalCenter: parent.verticalCenter
+              text: String.fromCodePoint(0xF012C)
+              color: menuRow.hot && win.dock.styled ? win.dock.onAccent : Color.popups.text
               font.family: Style.fontFamily
               font.pixelSize: Style.fontPx(1)
             }

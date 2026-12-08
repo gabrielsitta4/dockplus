@@ -4,9 +4,13 @@ import qs.Commons
 Column {
   id: row
 
+  property var dock: null
   property string label: ""
   property string valueText: ""
   property real ratio: 0
+
+  readonly property bool styled: dock !== null && dock.styled
+  readonly property string fontFamily: dock ? dock.fontFamily : Style.fontFamily
 
   signal moved(real ratio)
 
@@ -21,7 +25,7 @@ Column {
       textFormat: Text.PlainText
       text: row.label
       color: Color.popups.text
-      font.family: Style.fontFamily
+      font.family: row.fontFamily
       font.pixelSize: Style.fontPx(1)
     }
 
@@ -30,7 +34,7 @@ Column {
       anchors.right: parent.right
       text: row.valueText
       color: Util.alpha(Color.popups.text, 0.6)
-      font.family: Style.fontFamily
+      font.family: row.fontFamily
       font.pixelSize: Style.fontPx(1)
     }
   }
@@ -62,10 +66,12 @@ Column {
     Rectangle {
       anchors.verticalCenter: parent.verticalCenter
       x: Math.round((parent.width - width) * row.ratio)
-      width: 16
-      height: 16
-      radius: Math.min(8, Style.cornerRadius + 2)
-      color: Color.accent
+      width: row.styled ? 20 : 16
+      height: width
+      radius: row.styled ? width / 2 : Math.min(8, Style.cornerRadius + 2)
+      color: row.styled ? "#ffffff" : Color.accent
+      border.width: row.styled ? 1 : 0
+      border.color: Util.alpha("#000000", 0.2)
     }
 
     MouseArea {

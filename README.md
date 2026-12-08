@@ -50,7 +50,7 @@ omarchy plugin add https://github.com/gabrielsitta4/dockplus --enable
 
 Right click any icon and pick **Dock settings** to change anything, or run `omarchy-shell dockplus settings`.
 
-Keep Omarchy's own `omarchy.dock` plugin enabled. It already stays hidden in tiling, and the applications grid behind the DockPlus apps button and `SUPER + ALT + SPACE` comes from it.
+Keep Omarchy's own `omarchy.dock` plugin enabled: the applications grid behind the DockPlus apps button, **Apps** in the Omarchy menu and `SUPER + ALT + SPACE` comes from it. Run `omarchy-dock visibility off` so only DockPlus shows on screen.
 
 ## Keybindings
 

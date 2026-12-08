@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Column {
   id: row
@@ -17,9 +17,9 @@ Column {
   Text {
     textFormat: Text.PlainText
     text: row.label
-    color: Color.popups.text
-    font.family: row.dock ? row.dock.fontFamily : Style.fontFamily
-    font.pixelSize: Style.fontPx(1)
+    color: Commons.Color.popups.text
+    font.family: row.dock ? row.dock.fontFamily : Commons.Style.fontFamily
+    font.pixelSize: Commons.Style.fontPx(1)
   }
 
   ChoiceChips {

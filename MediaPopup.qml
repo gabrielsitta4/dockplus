@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
   id: popup
@@ -12,10 +12,10 @@ Rectangle {
 
   width: innerWidth + 24
   height: column.implicitHeight + 24
-  radius: Style.cornerRadius
-  color: Color.popups.background
-  border.width: Math.max(1, Style.space(2))
-  border.color: Color.popups.border
+  radius: Commons.Style.cornerRadius
+  color: Commons.Color.popups.background
+  border.width: Math.max(1, Commons.Style.space(2))
+  border.color: Commons.Color.popups.border
 
   component Glyph: Rectangle {
     id: glyphButton
@@ -25,16 +25,16 @@ Rectangle {
 
     width: 44
     height: 36
-    radius: Style.cornerRadius
-    color: glyphMouse.containsMouse && active ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+    radius: Commons.Style.cornerRadius
+    color: glyphMouse.containsMouse && active ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
 
     Text {
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: String.fromCodePoint(glyphButton.code)
-      color: Util.alpha(Color.popups.text, glyphButton.active ? 1 : 0.35)
-      font.family: Style.fontFamily
-      font.pixelSize: Style.fontPx(1.6)
+      color: Commons.Util.alpha(Commons.Color.popups.text, glyphButton.active ? 1 : 0.35)
+      font.family: Commons.Style.fontFamily
+      font.pixelSize: Commons.Style.fontPx(1.6)
     }
 
     MouseArea {
@@ -61,8 +61,8 @@ Rectangle {
         id: cover
         width: popup.coverSize
         height: popup.coverSize
-        radius: Style.cornerRadius
-        color: Util.alpha(Color.popups.text, 0.08)
+        radius: Commons.Style.cornerRadius
+        color: Commons.Util.alpha(Commons.Color.popups.text, 0.08)
         clip: true
 
         Image {
@@ -80,9 +80,9 @@ Rectangle {
           anchors.centerIn: parent
           visible: popup.coverSource === ""
           text: String.fromCodePoint(0xF075A)
-          color: Color.popups.text
-          font.family: Style.fontFamily
-          font.pixelSize: Style.fontPx(2.4)
+          color: Commons.Color.popups.text
+          font.family: Commons.Style.fontFamily
+          font.pixelSize: Commons.Style.fontPx(2.4)
         }
       }
 
@@ -95,9 +95,9 @@ Rectangle {
           textFormat: Text.PlainText
           width: parent.width
           text: popup.media.title
-          color: Color.popups.text
-          font.family: Style.fontFamily
-          font.pixelSize: Style.fontPx(1.1)
+          color: Commons.Color.popups.text
+          font.family: Commons.Style.fontFamily
+          font.pixelSize: Commons.Style.fontPx(1.1)
           font.bold: true
           elide: Text.ElideRight
         }
@@ -107,9 +107,9 @@ Rectangle {
           width: parent.width
           visible: text !== ""
           text: popup.media.artist
-          color: Util.alpha(Color.popups.text, 0.7)
-          font.family: Style.fontFamily
-          font.pixelSize: Style.fontPx(0.95)
+          color: Commons.Util.alpha(Commons.Color.popups.text, 0.7)
+          font.family: Commons.Style.fontFamily
+          font.pixelSize: Commons.Style.fontPx(0.95)
           elide: Text.ElideRight
         }
       }
@@ -142,7 +142,7 @@ Rectangle {
       visible: popup.media.players.length > 1
       width: parent.width
       height: 1
-      color: Util.alpha(Color.popups.text, 0.15)
+      color: Commons.Util.alpha(Commons.Color.popups.text, 0.15)
     }
 
     Column {
@@ -159,9 +159,9 @@ Rectangle {
 
           width: parent.width
           height: playerLabel.implicitHeight + 12
-          radius: Style.cornerRadius
-          color: player === popup.media.player ? Util.alpha(Color.accent, 0.2)
-            : playerMouse.containsMouse ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+          radius: Commons.Style.cornerRadius
+          color: player === popup.media.player ? Commons.Util.alpha(Commons.Color.accent, 0.2)
+            : playerMouse.containsMouse ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
 
           Text {
             id: playerLabel
@@ -171,9 +171,9 @@ Rectangle {
             width: parent.width - 20
             text: String.fromCodePoint(playerRow.player && playerRow.player.isPlaying ? 0xF03E4 : 0xF040A) + "  "
               + (playerRow.player ? String(playerRow.player.trackTitle || playerRow.player.identity || "") : "")
-            color: Color.popups.text
-            font.family: Style.fontFamily
-            font.pixelSize: Style.fontPx(0.95)
+            color: Commons.Color.popups.text
+            font.family: Commons.Style.fontFamily
+            font.pixelSize: Commons.Style.fontPx(0.95)
             elide: Text.ElideRight
           }
 

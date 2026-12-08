@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: slot
@@ -64,9 +64,9 @@ Item {
 
     Rectangle {
       anchors.fill: parent
-      radius: Style.cornerRadius
-      color: drop.containsDrag ? Util.alpha(Color.accent, 0.3)
-        : Util.alpha(Color.bar.text, slot.pressed ? 0.16 : slot.hovered ? 0.09 : 0)
+      radius: Commons.Style.cornerRadius
+      color: drop.containsDrag ? Commons.Util.alpha(Commons.Color.accent, 0.3)
+        : Commons.Util.alpha(Commons.Color.bar.text, slot.pressed ? 0.16 : slot.hovered ? 0.09 : 0)
       Behavior on color { ColorAnimation { duration: slot.host.duration(100) } }
     }
   }
@@ -112,16 +112,16 @@ Item {
     width: Math.max(height, numberLabel.implicitWidth + 8)
     height: numberLabel.implicitHeight + 4
     radius: height / 2
-    color: Color.accent
+    color: Commons.Color.accent
 
     Text {
       id: numberLabel
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: slot.renderedIndex + 1
-      color: Color.bar.background
-      font.family: Style.fontFamily
-      font.pixelSize: Style.fontPx(0.9)
+      color: Commons.Color.bar.background
+      font.family: Commons.Style.fontFamily
+      font.pixelSize: Commons.Style.fontPx(0.9)
       font.bold: true
     }
   }

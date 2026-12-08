@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Column {
   id: row
@@ -10,7 +10,7 @@ Column {
   property real ratio: 0
 
   readonly property bool styled: dock !== null && dock.styled
-  readonly property string fontFamily: dock ? dock.fontFamily : Style.fontFamily
+  readonly property string fontFamily: dock ? dock.fontFamily : Commons.Style.fontFamily
 
   signal moved(real ratio)
 
@@ -24,18 +24,18 @@ Column {
       id: title
       textFormat: Text.PlainText
       text: row.label
-      color: Color.popups.text
+      color: Commons.Color.popups.text
       font.family: row.fontFamily
-      font.pixelSize: Style.fontPx(1)
+      font.pixelSize: Commons.Style.fontPx(1)
     }
 
     Text {
       textFormat: Text.PlainText
       anchors.right: parent.right
       text: row.valueText
-      color: Util.alpha(Color.popups.text, 0.6)
+      color: Commons.Util.alpha(Commons.Color.popups.text, 0.6)
       font.family: row.fontFamily
-      font.pixelSize: Style.fontPx(1)
+      font.pixelSize: Commons.Style.fontPx(1)
     }
   }
 
@@ -53,13 +53,13 @@ Column {
       width: parent.width
       height: 4
       radius: 2
-      color: Util.alpha(Color.popups.text, 0.2)
+      color: Commons.Util.alpha(Commons.Color.popups.text, 0.2)
 
       Rectangle {
         width: Math.round(parent.width * row.ratio)
         height: parent.height
         radius: 2
-        color: Color.accent
+        color: Commons.Color.accent
       }
     }
 
@@ -68,10 +68,10 @@ Column {
       x: Math.round((parent.width - width) * row.ratio)
       width: row.styled ? 20 : 16
       height: width
-      radius: row.styled ? width / 2 : Math.min(8, Style.cornerRadius + 2)
-      color: row.styled ? "#ffffff" : Color.accent
+      radius: row.styled ? width / 2 : Math.min(8, Commons.Style.cornerRadius + 2)
+      color: row.styled ? "#ffffff" : Commons.Color.accent
       border.width: row.styled ? 1 : 0
-      border.color: Util.alpha("#000000", 0.2)
+      border.color: Commons.Util.alpha("#000000", 0.2)
     }
 
     MouseArea {

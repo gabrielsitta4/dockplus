@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.Commons
+import qs.Commons as Commons
 
 PanelWindow {
   id: win
@@ -11,7 +11,7 @@ PanelWindow {
   property int selectedIndex: 0
 
   readonly property var windows: dock.minimizer.list.slice().reverse()
-  readonly property int borderWidth: Math.max(1, Style.space(2))
+  readonly property int borderWidth: Math.max(1, Commons.Style.space(2))
   readonly property int cardWidth: 260
   readonly property int cardSpacing: 8
   readonly property int maxColumns: Math.max(1, Math.min(4, Math.floor((width * 0.8) / (cardWidth + cardSpacing))))
@@ -61,7 +61,7 @@ PanelWindow {
   Rectangle {
     id: keys
     anchors.fill: parent
-    color: Color.menu.scrim
+    color: Commons.Color.menu.scrim
     focus: true
 
     Keys.onEscapePressed: win.opened = false
@@ -86,10 +86,10 @@ PanelWindow {
     anchors.centerIn: parent
     width: body.implicitWidth + 32
     height: body.implicitHeight + 32
-    radius: Style.cornerRadius
-    color: Color.popups.background
+    radius: Commons.Style.cornerRadius
+    color: Commons.Color.popups.background
     border.width: win.borderWidth
-    border.color: Color.popups.border
+    border.color: Commons.Color.popups.border
 
     MouseArea { anchors.fill: parent }
 
@@ -102,9 +102,9 @@ PanelWindow {
       Text {
         textFormat: Text.PlainText
         text: win.dock.tr("pickerTitle")
-        color: Color.popups.text
-        font.family: Style.fontFamily
-        font.pixelSize: Style.fontPx(1.2)
+        color: Commons.Color.popups.text
+        font.family: Commons.Style.fontFamily
+        font.pixelSize: Commons.Style.fontPx(1.2)
         font.bold: true
       }
 

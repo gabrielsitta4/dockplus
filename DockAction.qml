@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 
 DockSlot {
   id: item
@@ -62,6 +62,6 @@ DockSlot {
     width: 4
     height: 4
     radius: 2
-    color: Util.alpha(Color.bar.text, 0.7)
+    color: Commons.Util.alpha(Commons.Color.bar.text, 0.7)
   }
 }

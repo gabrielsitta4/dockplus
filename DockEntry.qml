@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Loader {
   id: loader
@@ -113,7 +113,7 @@ Loader {
             width: Math.round(loader.host.iconSize * 0.17)
             height: width
             radius: Math.round(width * 0.3)
-            color: Color.bar.text
+            color: Commons.Color.bar.text
           }
         }
       }

@@ -2,7 +2,7 @@ import QtQuick
 import Qt.labs.folderlistmodel
 import Quickshell
 import Quickshell.Io
-import qs.Commons
+import qs.Commons as Commons
 import "Logic.js" as Logic
 
 Rectangle {
@@ -51,10 +51,10 @@ Rectangle {
 
   width: Math.max(grid.implicitWidth, openRow.implicitWidth) + 16
   height: grid.implicitHeight + openRow.height + 24
-  radius: Style.cornerRadius
-  color: Color.popups.background
-  border.width: Math.max(1, Style.space(2))
-  border.color: Color.popups.border
+  radius: Commons.Style.cornerRadius
+  color: Commons.Color.popups.background
+  border.width: Math.max(1, Commons.Style.space(2))
+  border.color: Commons.Color.popups.border
 
   Timer {
     id: thumbnailTimer
@@ -87,9 +87,9 @@ Rectangle {
       visible: stack.shown === 0
       width: 200
       text: stack.dock.tr("emptyFolder")
-      color: Util.alpha(Color.popups.text, 0.6)
-      font.family: Style.fontFamily
-      font.pixelSize: Style.fontPx(1)
+      color: Commons.Util.alpha(Commons.Color.popups.text, 0.6)
+      font.family: Commons.Style.fontFamily
+      font.pixelSize: Commons.Style.fontPx(1)
       horizontalAlignment: Text.AlignHCenter
     }
 
@@ -114,8 +114,8 @@ Rectangle {
 
         width: stack.cellWidth
         height: stack.iconSize + cellLabel.implicitHeight + 16
-        radius: Style.cornerRadius
-        color: cellMouse.containsMouse ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+        radius: Commons.Style.cornerRadius
+        color: cellMouse.containsMouse ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
 
         Image {
           x: Math.round((parent.width - stack.iconSize) / 2)
@@ -139,9 +139,9 @@ Rectangle {
           y: stack.iconSize + 10
           width: parent.width - 8
           text: cell.fileName
-          color: Color.popups.text
-          font.family: Style.fontFamily
-          font.pixelSize: Style.fontPx(0.85)
+          color: Commons.Color.popups.text
+          font.family: Commons.Style.fontFamily
+          font.pixelSize: Commons.Style.fontPx(0.85)
           horizontalAlignment: Text.AlignHCenter
           elide: Text.ElideMiddle
           maximumLineCount: 1
@@ -164,17 +164,17 @@ Rectangle {
     width: parent.width - 16
     height: openLabel.implicitHeight + 14
     implicitWidth: openLabel.implicitWidth + 28
-    radius: Style.cornerRadius
-    color: openMouse.containsMouse ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+    radius: Commons.Style.cornerRadius
+    color: openMouse.containsMouse ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
 
     Text {
       id: openLabel
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: stack.dock.tr("openFolder")
-      color: Color.popups.text
-      font.family: Style.fontFamily
-      font.pixelSize: Style.fontPx(1)
+      color: Commons.Color.popups.text
+      font.family: Commons.Style.fontFamily
+      font.pixelSize: Commons.Style.fontPx(1)
     }
 
     MouseArea {

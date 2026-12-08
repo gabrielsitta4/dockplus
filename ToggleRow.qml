@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: row
@@ -10,7 +10,7 @@ Item {
   property bool checked: false
 
   readonly property bool styled: dock !== null && dock.styled
-  readonly property string fontFamily: dock ? dock.fontFamily : Style.fontFamily
+  readonly property string fontFamily: dock ? dock.fontFamily : Commons.Style.fontFamily
 
   signal toggled(bool value)
 
@@ -24,9 +24,9 @@ Item {
     Text {
       textFormat: Text.PlainText
       text: row.label
-      color: Color.popups.text
+      color: Commons.Color.popups.text
       font.family: row.fontFamily
-      font.pixelSize: Style.fontPx(1)
+      font.pixelSize: Commons.Style.fontPx(1)
     }
 
     Text {
@@ -34,9 +34,9 @@ Item {
       visible: row.hint !== ""
       width: parent.width
       text: row.hint
-      color: Util.alpha(Color.popups.text, 0.6)
+      color: Commons.Util.alpha(Commons.Color.popups.text, 0.6)
       font.family: row.fontFamily
-      font.pixelSize: Style.fontPx(0.9)
+      font.pixelSize: Commons.Style.fontPx(0.9)
       wrapMode: Text.WordWrap
     }
   }
@@ -46,8 +46,8 @@ Item {
     anchors.verticalCenter: parent.verticalCenter
     width: row.styled ? 36 : 44
     height: row.styled ? 22 : 24
-    radius: row.styled ? height / 2 : Math.min(12, Style.cornerRadius + 2)
-    color: row.checked ? Color.accent : Util.alpha(Color.popups.text, 0.2)
+    radius: row.styled ? height / 2 : Math.min(12, Commons.Style.cornerRadius + 2)
+    color: row.checked ? Commons.Color.accent : Commons.Util.alpha(Commons.Color.popups.text, 0.2)
     Behavior on color { ColorAnimation { duration: 120 } }
 
     Rectangle {
@@ -55,8 +55,8 @@ Item {
       height: width
       y: (parent.height - height) / 2
       x: row.checked ? parent.width - width - y : y
-      radius: row.styled ? width / 2 : Math.min(9, Style.cornerRadius)
-      color: row.styled ? "#ffffff" : Color.popups.background
+      radius: row.styled ? width / 2 : Math.min(9, Commons.Style.cornerRadius)
+      color: row.styled ? "#ffffff" : Commons.Color.popups.background
       Behavior on x { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
 

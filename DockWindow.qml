@@ -2,7 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Wayland
-import qs.Commons
+import qs.Commons as Commons
 
 PanelWindow {
   id: win
@@ -26,7 +26,7 @@ PanelWindow {
   readonly property int overlaySpace: vertical ? 380 : 520
   readonly property int popupGap: 8
   readonly property int revealStrip: 2
-  readonly property int borderWidth: Math.max(1, Style.space(2))
+  readonly property int borderWidth: Math.max(1, Commons.Style.space(2))
 
   readonly property bool autohide: dock.config.autohide
   readonly property var hyprMonitor: Hyprland.monitorFor(screen)
@@ -422,9 +422,9 @@ PanelWindow {
       width: win.vertical ? win.panelThickness : win.panelMode ? content.width : strip.implicitWidth + win.panelPadding * 2
       height: !win.vertical ? win.panelThickness : win.panelMode ? content.height : strip.implicitHeight + win.panelPadding * 2
       radius: win.panelMode ? 0 : win.dock.radius(22)
-      color: Util.alpha(Color.bar.background, win.dock.config.backgroundOpacity / 100)
+      color: Commons.Util.alpha(Commons.Color.bar.background, win.dock.config.backgroundOpacity / 100)
       border.width: win.borderWidth
-      border.color: Color.popups.border
+      border.color: Commons.Color.popups.border
 
       Behavior on x { enabled: win.vertical && panel.slides; NumberAnimation { duration: win.duration(180); easing.type: Easing.OutCubic } }
       Behavior on y { enabled: !win.vertical && panel.slides; NumberAnimation { duration: win.duration(180); easing.type: Easing.OutCubic } }
@@ -471,7 +471,7 @@ PanelWindow {
           visible: mediaStrip.visible
           width: win.vertical ? win.iconSize : 1
           height: win.vertical ? 1 : win.iconSize
-          color: Util.alpha(Color.bar.text, 0.2)
+          color: Commons.Util.alpha(Commons.Color.bar.text, 0.2)
         }
 
         MediaStrip {
@@ -494,7 +494,7 @@ PanelWindow {
         width: win.vertical ? win.iconSize : 2
         height: win.vertical ? 2 : win.iconSize
         radius: 1
-        color: Color.accent
+        color: Commons.Color.accent
       }
     }
 
@@ -509,10 +509,10 @@ PanelWindow {
       y: win.popupY(height, win.tooltipCenter)
       width: Math.min(360, tooltipText.implicitWidth + 20)
       height: tooltipText.implicitHeight + 10
-      radius: Style.cornerRadius
-      color: Color.tooltip.background
+      radius: Commons.Style.cornerRadius
+      color: Commons.Color.tooltip.background
       border.width: 1
-      border.color: Util.alpha(Color.tooltip.border, 0.4)
+      border.color: Commons.Util.alpha(Commons.Color.tooltip.border, 0.4)
 
       Behavior on opacity { NumberAnimation { duration: win.duration(100) } }
 
@@ -522,9 +522,9 @@ PanelWindow {
         anchors.centerIn: parent
         width: Math.min(implicitWidth, 340)
         text: win.hoveredItem ? win.hoveredItem.label : ""
-        color: Color.tooltip.text
+        color: Commons.Color.tooltip.text
         font.family: win.dock.fontFamily
-        font.pixelSize: Style.fontPx(1)
+        font.pixelSize: Commons.Style.fontPx(1)
         elide: Text.ElideRight
         maximumLineCount: 1
       }
@@ -552,9 +552,9 @@ PanelWindow {
       width: previewGrid.implicitWidth + (win.dock.styled ? 24 : 16)
       height: previewGrid.implicitHeight + (win.dock.styled ? 24 : 16)
       radius: win.dock.radius(16)
-      color: Color.popups.background
+      color: Commons.Color.popups.background
       border.width: win.borderWidth
-      border.color: Color.popups.border
+      border.color: Commons.Color.popups.border
 
       Grid {
         id: previewGrid
@@ -609,9 +609,9 @@ PanelWindow {
       width: menuColumn.implicitWidth + (win.dock.styled ? 10 : 8)
       height: menuColumn.implicitHeight + (win.dock.styled ? 10 : 8)
       radius: win.dock.radius(12)
-      color: Color.popups.background
+      color: Commons.Color.popups.background
       border.width: win.borderWidth
-      border.color: Color.popups.border
+      border.color: Commons.Color.popups.border
 
       Column {
         id: menuColumn
@@ -629,7 +629,7 @@ PanelWindow {
             width: 230
             height: entry.separator ? 9 : entry.buttons ? 38 : menuLabel.implicitHeight + (win.dock.styled ? 10 : 14)
             radius: win.dock.radius(5)
-            color: !hot ? "transparent" : win.dock.styled ? Color.accent : Util.alpha(Color.popups.text, 0.1)
+            color: !hot ? "transparent" : win.dock.styled ? Commons.Color.accent : Commons.Util.alpha(Commons.Color.popups.text, 0.1)
 
             Rectangle {
               visible: menuRow.entry.separator === true
@@ -637,7 +637,7 @@ PanelWindow {
               x: 10
               width: parent.width - 20
               height: 1
-              color: Util.alpha(Color.popups.text, 0.15)
+              color: Commons.Util.alpha(Commons.Color.popups.text, 0.15)
             }
 
             Row {
@@ -655,16 +655,16 @@ PanelWindow {
 
                   width: 64
                   height: 32
-                  radius: Style.cornerRadius
-                  color: mediaMouse.containsMouse && button.enabled ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+                  radius: Commons.Style.cornerRadius
+                  color: mediaMouse.containsMouse && button.enabled ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
 
                   Text {
                     textFormat: Text.PlainText
                     anchors.centerIn: parent
                     text: mediaButton.button.glyph
-                    color: Util.alpha(Color.popups.text, mediaButton.button.enabled ? 1 : 0.35)
-                    font.family: Style.fontFamily
-                    font.pixelSize: Style.fontPx(1.5)
+                    color: Commons.Util.alpha(Commons.Color.popups.text, mediaButton.button.enabled ? 1 : 0.35)
+                    font.family: Commons.Style.fontFamily
+                    font.pixelSize: Commons.Style.fontPx(1.5)
                   }
 
                   MouseArea {
@@ -687,10 +687,10 @@ PanelWindow {
               width: parent.width - 28
               elide: Text.ElideRight
               text: menuRow.entry.label || ""
-              color: menuRow.entry.info ? Util.alpha(Color.popups.text, 0.6)
-                : menuRow.hot && win.dock.styled ? win.dock.onAccent : Color.popups.text
+              color: menuRow.entry.info ? Commons.Util.alpha(Commons.Color.popups.text, 0.6)
+                : menuRow.hot && win.dock.styled ? win.dock.onAccent : Commons.Color.popups.text
               font.family: win.dock.fontFamily
-              font.pixelSize: menuRow.entry.info && win.dock.styled ? Style.fontPx(0.85) : Style.fontPx(1)
+              font.pixelSize: menuRow.entry.info && win.dock.styled ? Commons.Style.fontPx(0.85) : Commons.Style.fontPx(1)
               font.bold: menuRow.entry.info === true && win.dock.styled
             }
 
@@ -701,9 +701,9 @@ PanelWindow {
               anchors.rightMargin: 10
               anchors.verticalCenter: parent.verticalCenter
               text: String.fromCodePoint(0xF012C)
-              color: menuRow.hot && win.dock.styled ? win.dock.onAccent : Color.popups.text
-              font.family: Style.fontFamily
-              font.pixelSize: Style.fontPx(1)
+              color: menuRow.hot && win.dock.styled ? win.dock.onAccent : Commons.Color.popups.text
+              font.family: Commons.Style.fontFamily
+              font.pixelSize: Commons.Style.fontPx(1)
             }
 
             MouseArea {

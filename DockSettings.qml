@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.Commons
+import qs.Commons as Commons
 
 PanelWindow {
   id: win
@@ -12,7 +12,7 @@ PanelWindow {
   property bool confirmReset: false
 
   readonly property var config: dock.config
-  readonly property int borderWidth: Math.max(1, Style.space(2))
+  readonly property int borderWidth: Math.max(1, Commons.Style.space(2))
   readonly property int tabWidth: 190
   readonly property int contentWidth: 420
   readonly property var tabs: [
@@ -85,7 +85,7 @@ PanelWindow {
   Rectangle {
     id: keys
     anchors.fill: parent
-    color: Color.menu.scrim
+    color: Commons.Color.menu.scrim
     focus: true
 
     Keys.onEscapePressed: win.opened = false
@@ -110,9 +110,9 @@ PanelWindow {
     width: 24 + win.tabWidth + 24 + win.contentWidth + 24
     height: footer.y + footer.height + 24
     radius: win.dock.radius(18)
-    color: Color.popups.background
+    color: Commons.Color.popups.background
     border.width: win.borderWidth
-    border.color: Color.popups.border
+    border.color: Commons.Color.popups.border
 
     MouseArea { anchors.fill: parent }
 
@@ -129,9 +129,9 @@ PanelWindow {
         leftPadding: 10
         bottomPadding: 6
         text: win.dock.tr("settingsTitle")
-        color: Util.alpha(Color.popups.text, 0.6)
+        color: Commons.Util.alpha(Commons.Color.popups.text, 0.6)
         font.family: win.dock.fontFamily
-        font.pixelSize: Style.fontPx(0.85)
+        font.pixelSize: Commons.Style.fontPx(0.85)
         font.bold: true
       }
 
@@ -146,8 +146,8 @@ PanelWindow {
           width: parent.width
           height: win.dock.styled ? 30 : tabLabel.implicitHeight + 18
           radius: win.dock.radius(7)
-          color: active ? (win.dock.styled ? Color.accent : Util.alpha(Color.accent, 0.18))
-            : tabMouse.containsMouse ? Util.alpha(Color.popups.text, 0.08) : "transparent"
+          color: active ? (win.dock.styled ? Commons.Color.accent : Commons.Util.alpha(Commons.Color.accent, 0.18))
+            : tabMouse.containsMouse ? Commons.Util.alpha(Commons.Color.popups.text, 0.08) : "transparent"
 
           Rectangle {
             visible: tabButton.active && !win.dock.styled
@@ -156,7 +156,7 @@ PanelWindow {
             width: 3
             height: parent.height - 12
             radius: 1
-            color: Color.accent
+            color: Commons.Color.accent
           }
 
           Text {
@@ -165,9 +165,9 @@ PanelWindow {
             x: win.dock.styled ? 10 : 14
             anchors.verticalCenter: parent.verticalCenter
             text: win.tabs[tabButton.index].glyph
-            color: tabButton.active ? (win.dock.styled ? win.dock.onAccent : Color.accent) : Color.popups.text
-            font.family: Style.fontFamily
-            font.pixelSize: Style.fontPx(1.3)
+            color: tabButton.active ? (win.dock.styled ? win.dock.onAccent : Commons.Color.accent) : Commons.Color.popups.text
+            font.family: Commons.Style.fontFamily
+            font.pixelSize: Commons.Style.fontPx(1.3)
           }
 
           Text {
@@ -176,9 +176,9 @@ PanelWindow {
             x: win.dock.styled ? 36 : 44
             anchors.verticalCenter: parent.verticalCenter
             text: win.dock.tr(win.tabs[tabButton.index].key)
-            color: tabButton.active && win.dock.styled ? win.dock.onAccent : Color.popups.text
+            color: tabButton.active && win.dock.styled ? win.dock.onAccent : Commons.Color.popups.text
             font.family: win.dock.fontFamily
-            font.pixelSize: Style.fontPx(1)
+            font.pixelSize: Commons.Style.fontPx(1)
             font.bold: tabButton.active && !win.dock.styled
           }
 
@@ -203,18 +203,18 @@ PanelWindow {
         visible: !win.dock.styled
         textFormat: Text.PlainText
         text: win.dock.tr("settingsTitle").toUpperCase()
-        color: Color.accent
+        color: Commons.Color.accent
         font.family: win.dock.fontFamily
-        font.pixelSize: Style.fontPx(1.7)
+        font.pixelSize: Commons.Style.fontPx(1.7)
         font.bold: true
       }
 
       Text {
         textFormat: Text.PlainText
         text: win.dock.styled ? win.dock.tr(win.tabs[win.tab].key) : win.dock.tr(win.tabs[win.tab].key).toUpperCase()
-        color: win.dock.styled ? Color.popups.text : Color.accent
+        color: win.dock.styled ? Commons.Color.popups.text : Commons.Color.accent
         font.family: win.dock.fontFamily
-        font.pixelSize: win.dock.styled ? Style.fontPx(1.6) : Style.fontPx(1)
+        font.pixelSize: win.dock.styled ? Commons.Style.fontPx(1.6) : Commons.Style.fontPx(1)
         font.bold: true
       }
 
@@ -224,7 +224,7 @@ PanelWindow {
         visible: !win.dock.styled
         width: parent.width
         height: 1
-        color: Util.alpha(Color.popups.text, 0.2)
+        color: Commons.Util.alpha(Commons.Color.popups.text, 0.2)
       }
     }
 
@@ -235,7 +235,7 @@ PanelWindow {
       width: pages.width + 28
       height: pages.all[win.tab].implicitHeight + 28
       radius: 10
-      color: Util.alpha(Color.popups.text, 0.06)
+      color: Commons.Util.alpha(Commons.Color.popups.text, 0.06)
     }
 
     Item {
@@ -618,7 +618,7 @@ PanelWindow {
         visible: !win.dock.styled
         width: parent.width
         height: 1
-        color: Util.alpha(Color.popups.text, 0.2)
+        color: Commons.Util.alpha(Commons.Color.popups.text, 0.2)
       }
 
       Rectangle {
@@ -628,19 +628,19 @@ PanelWindow {
         width: resetLabel.implicitWidth + (win.dock.styled ? 28 : 40)
         height: resetLabel.implicitHeight + (win.dock.styled ? 12 : 16)
         radius: win.dock.radius(8)
-        color: win.dock.styled ? Util.alpha(Color.popups.text, resetMouse.containsMouse || win.confirmReset ? 0.2 : 0.12)
-          : resetMouse.containsMouse || win.confirmReset ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+        color: win.dock.styled ? Commons.Util.alpha(Commons.Color.popups.text, resetMouse.containsMouse || win.confirmReset ? 0.2 : 0.12)
+          : resetMouse.containsMouse || win.confirmReset ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
         border.width: win.dock.styled && !win.confirmReset ? 0 : 1
-        border.color: win.confirmReset ? Color.accent : Util.alpha(Color.popups.text, 0.3)
+        border.color: win.confirmReset ? Commons.Color.accent : Commons.Util.alpha(Commons.Color.popups.text, 0.3)
 
         Text {
           id: resetLabel
           textFormat: Text.PlainText
           anchors.centerIn: parent
           text: win.dock.tr(win.confirmReset ? "confirmRestore" : "restoreDefaults")
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           font.family: win.dock.fontFamily
-          font.pixelSize: Style.fontPx(1)
+          font.pixelSize: Commons.Style.fontPx(1)
         }
 
         MouseArea {
@@ -672,20 +672,20 @@ PanelWindow {
         width: closeLabel.implicitWidth + (win.dock.styled ? 32 : 40)
         height: closeLabel.implicitHeight + (win.dock.styled ? 12 : 16)
         radius: win.dock.radius(8)
-        color: win.dock.styled ? (closeMouse.containsMouse ? Qt.lighter(Color.accent, 1.15) : Color.accent)
-          : closeMouse.containsMouse ? Util.alpha(Color.accent, 0.35) : Util.alpha(Color.accent, 0.22)
+        color: win.dock.styled ? (closeMouse.containsMouse ? Qt.lighter(Commons.Color.accent, 1.15) : Commons.Color.accent)
+          : closeMouse.containsMouse ? Commons.Util.alpha(Commons.Color.accent, 0.35) : Commons.Util.alpha(Commons.Color.accent, 0.22)
         border.width: win.dock.styled ? 0 : 1
-        border.color: Color.accent
+        border.color: Commons.Color.accent
 
         Text {
           id: closeLabel
           textFormat: Text.PlainText
           anchors.centerIn: parent
           text: win.dock.styled ? win.dock.tr("done") : win.dock.tr("close") + " (Esc)"
-          color: win.dock.styled ? win.dock.onAccent : Color.popups.text
+          color: win.dock.styled ? win.dock.onAccent : Commons.Color.popups.text
           font.bold: win.dock.styled
           font.family: win.dock.fontFamily
-          font.pixelSize: Style.fontPx(1)
+          font.pixelSize: Commons.Style.fontPx(1)
         }
 
         MouseArea {

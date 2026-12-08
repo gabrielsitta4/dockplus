@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: strip
@@ -39,16 +39,16 @@ Item {
 
     Rectangle {
       anchors.fill: parent
-      radius: Style.cornerRadius
-      color: glyphMouse.containsMouse && glyph.active ? Util.alpha(Color.bar.text, 0.12) : "transparent"
+      radius: Commons.Style.cornerRadius
+      color: glyphMouse.containsMouse && glyph.active ? Commons.Util.alpha(Commons.Color.bar.text, 0.12) : "transparent"
     }
 
     Text {
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: String.fromCodePoint(glyph.code)
-      color: Util.alpha(Color.bar.text, glyph.active ? 1 : 0.35)
-      font.family: Style.fontFamily
+      color: Commons.Util.alpha(Commons.Color.bar.text, glyph.active ? 1 : 0.35)
+      font.family: Commons.Style.fontFamily
       font.pixelSize: Math.round(strip.glyphSize * 0.8)
     }
 
@@ -82,8 +82,8 @@ Item {
     y: strip.host.itemPadding
     width: strip.coverSize
     height: strip.coverSize
-    radius: Style.cornerRadius
-    color: Util.alpha(Color.bar.text, 0.08)
+    radius: Commons.Style.cornerRadius
+    color: Commons.Util.alpha(Commons.Color.bar.text, 0.08)
     clip: true
 
     Image {
@@ -101,8 +101,8 @@ Item {
       anchors.centerIn: parent
       visible: strip.coverSource === ""
       text: String.fromCodePoint(0xF075A)
-      color: Color.bar.text
-      font.family: Style.fontFamily
+      color: Commons.Color.bar.text
+      font.family: Commons.Style.fontFamily
       font.pixelSize: Math.round(strip.coverSize * 0.6)
     }
   }
@@ -118,9 +118,9 @@ Item {
       textFormat: Text.PlainText
       width: strip.textWidth
       text: strip.media.title
-      color: Color.bar.text
-      font.family: Style.fontFamily
-      font.pixelSize: Style.fontPx(0.95)
+      color: Commons.Color.bar.text
+      font.family: Commons.Style.fontFamily
+      font.pixelSize: Commons.Style.fontPx(0.95)
       font.bold: true
       elide: Text.ElideRight
     }

@@ -1,6 +1,6 @@
 import QtQuick
 import Quickshell
-import qs.Commons
+import qs.Commons as Commons
 import "Logic.js" as Logic
 
 DockSlot {
@@ -182,16 +182,16 @@ DockSlot {
     width: Math.max(height, badgeLabel.implicitWidth + 8)
     height: badgeLabel.implicitHeight + 4
     radius: height / 2
-    color: Color.accent
+    color: Commons.Color.accent
 
     Text {
       id: badgeLabel
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: !item.badge ? "" : item.badge.count > 99 ? "99+" : String(item.badge.count)
-      color: Color.bar.background
+      color: Commons.Color.bar.background
       font.family: item.dock.fontFamily
-      font.pixelSize: Style.fontPx(0.8)
+      font.pixelSize: Commons.Style.fontPx(0.8)
       font.bold: true
     }
   }
@@ -204,13 +204,13 @@ DockSlot {
     width: item.host.iconSize
     height: 4
     radius: 2
-    color: Util.alpha(Color.bar.text, 0.25)
+    color: Commons.Util.alpha(Commons.Color.bar.text, 0.25)
 
     Rectangle {
       width: Math.round(parent.width * (item.badge ? item.badge.progress : 0))
       height: parent.height
       radius: parent.radius
-      color: Color.accent
+      color: Commons.Color.accent
     }
   }
 
@@ -239,8 +239,8 @@ DockSlot {
         width: item.host.vertical ? across : along
         height: item.host.vertical ? along : across
         radius: across / 2
-        color: modelData === "focused" && !item.dock.styled ? Color.accent
-          : Util.alpha(Color.bar.text, modelData === "minimized" ? (item.dock.styled ? 0.35 : 0.45) : item.dock.styled ? 0.85 : 0.7)
+        color: modelData === "focused" && !item.dock.styled ? Commons.Color.accent
+          : Commons.Util.alpha(Commons.Color.bar.text, modelData === "minimized" ? (item.dock.styled ? 0.35 : 0.45) : item.dock.styled ? 0.85 : 0.7)
       }
     }
   }

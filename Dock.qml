@@ -3,7 +3,7 @@ import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
 import Quickshell.Services.Mpris
-import qs.Commons
+import qs.Commons as Commons
 import "I18n.js" as I18n
 import "Logic.js" as Logic
 
@@ -16,8 +16,8 @@ Item {
   readonly property string lang: Qt.locale().name.indexOf("pt") === 0 ? "pt" : "en"
   property alias config: dockConfig
   readonly property bool styled: dockConfig.dockplusStyle
-  readonly property string fontFamily: styled ? "sans-serif" : Style.fontFamily
-  readonly property color onAccent: Util.luminance(Color.accent) > 0.5 ? "#000000" : "#ffffff"
+  readonly property string fontFamily: styled ? "sans-serif" : Commons.Style.fontFamily
+  readonly property color onAccent: Commons.Util.luminance(Commons.Color.accent) > 0.5 ? "#000000" : "#ffffff"
   property alias trash: dockTrash
   property alias drives: dockDrives
   property alias minimizer: dockMinimizer
@@ -81,7 +81,7 @@ Item {
   }
 
   function tr(key) { return I18n.tr(lang, key) }
-  function radius(size) { return styled ? size : Style.cornerRadius }
+  function radius(size) { return styled ? size : Commons.Style.cornerRadius }
 
   function badgeFor(key) { return dockBadges.of(key) }
 

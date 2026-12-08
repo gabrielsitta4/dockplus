@@ -1,5 +1,5 @@
 import QtQuick
-import qs.Commons
+import qs.Commons as Commons
 
 Item {
   id: chips
@@ -11,7 +11,7 @@ Item {
 
   readonly property bool styled: dock !== null && dock.styled
   readonly property bool segmented: styled && !stacked && options.length <= 4
-  readonly property string fontFamily: dock ? dock.fontFamily : Style.fontFamily
+  readonly property string fontFamily: dock ? dock.fontFamily : Commons.Style.fontFamily
 
   signal chosen(string value)
 
@@ -21,7 +21,7 @@ Item {
     visible: chips.segmented
     anchors.fill: parent
     radius: 8
-    color: Util.alpha(Color.popups.text, 0.12)
+    color: Commons.Util.alpha(Commons.Color.popups.text, 0.12)
   }
 
   Flow {
@@ -43,13 +43,13 @@ Item {
         width: chips.segmented ? flow.width / chips.options.length
           : chips.stacked ? flow.width : chipLabel.implicitWidth + 24
         height: chips.segmented ? 26 : chipLabel.implicitHeight + 14
-        radius: chips.segmented ? 6 : chips.styled ? 8 : Style.cornerRadius
+        radius: chips.segmented ? 6 : chips.styled ? 8 : Commons.Style.cornerRadius
         color: chips.segmented
-          ? (selected ? Util.alpha(Color.popups.text, 0.24) : "transparent")
-          : selected ? Util.alpha(Color.accent, 0.22)
-          : chipMouse.containsMouse ? Util.alpha(Color.popups.text, 0.08) : "transparent"
+          ? (selected ? Commons.Util.alpha(Commons.Color.popups.text, 0.24) : "transparent")
+          : selected ? Commons.Util.alpha(Commons.Color.accent, 0.22)
+          : chipMouse.containsMouse ? Commons.Util.alpha(Commons.Color.popups.text, 0.08) : "transparent"
         border.width: chips.segmented ? 0 : 1
-        border.color: selected ? Color.accent : Util.alpha(Color.popups.text, 0.3)
+        border.color: selected ? Commons.Color.accent : Commons.Util.alpha(Commons.Color.popups.text, 0.3)
 
         Text {
           id: chipLabel
@@ -59,9 +59,9 @@ Item {
           width: Math.min(implicitWidth, parent.width - 8)
           elide: Text.ElideRight
           text: chip.option.label
-          color: Color.popups.text
+          color: Commons.Color.popups.text
           font.family: chips.fontFamily
-          font.pixelSize: chips.segmented ? Style.fontPx(0.9) : Style.fontPx(1)
+          font.pixelSize: chips.segmented ? Commons.Style.fontPx(0.9) : Commons.Style.fontPx(1)
         }
 
         MouseArea {

@@ -1,7 +1,7 @@
 import QtQuick
 import Quickshell
 import Quickshell.Wayland
-import qs.Commons
+import qs.Commons as Commons
 
 Rectangle {
   id: card
@@ -24,9 +24,9 @@ Rectangle {
   width: cardWidth
   height: thumbHeight + cardTitle.implicitHeight + 18
   radius: card.dock.radius(12)
-  color: hovered || selected ? Util.alpha(Color.popups.text, 0.1) : "transparent"
+  color: hovered || selected ? Commons.Util.alpha(Commons.Color.popups.text, 0.1) : "transparent"
   border.width: selected ? 2 : (toplevel && toplevel.activated ? 1 : 0)
-  border.color: Color.accent
+  border.color: Commons.Color.accent
 
   Item {
     id: thumbBox
@@ -60,19 +60,19 @@ Rectangle {
     y: 10
     width: badge.implicitWidth + 10
     height: badge.implicitHeight + 4
-    radius: card.dock.styled ? height / 2 : Style.cornerRadius
-    color: card.dock.styled ? Util.alpha(Color.popups.text, 0.3) : Color.popups.background
+    radius: card.dock.styled ? height / 2 : Commons.Style.cornerRadius
+    color: card.dock.styled ? Commons.Util.alpha(Commons.Color.popups.text, 0.3) : Commons.Color.popups.background
     border.width: card.dock.styled ? 0 : 1
-    border.color: Util.alpha(Color.popups.text, 0.4)
+    border.color: Commons.Util.alpha(Commons.Color.popups.text, 0.4)
 
     Text {
       id: badge
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: card.dock.tr("minimized")
-      color: Color.popups.text
+      color: Commons.Color.popups.text
       font.family: card.dock.fontFamily
-      font.pixelSize: Style.fontPx(0.8)
+      font.pixelSize: Commons.Style.fontPx(0.8)
     }
   }
 
@@ -83,9 +83,9 @@ Rectangle {
     y: thumbBox.y + thumbBox.height + 6
     width: parent.width - 12
     text: card.toplevel ? card.toplevel.title || "" : ""
-    color: card.dock.styled && !(card.toplevel && card.toplevel.activated) ? Util.alpha(Color.popups.text, 0.6) : Color.popups.text
+    color: card.dock.styled && !(card.toplevel && card.toplevel.activated) ? Commons.Util.alpha(Commons.Color.popups.text, 0.6) : Commons.Color.popups.text
     font.family: card.dock.fontFamily
-    font.pixelSize: Style.fontPx(0.9)
+    font.pixelSize: Commons.Style.fontPx(0.9)
     elide: Text.ElideRight
     maximumLineCount: 1
     horizontalAlignment: Text.AlignHCenter
@@ -109,18 +109,18 @@ Rectangle {
     anchors.margins: 8
     width: 20
     height: 20
-    radius: card.dock.styled ? width / 2 : Math.min(10, Style.cornerRadius + 2)
-    color: closeMouse.containsMouse ? Color.urgent : Color.popups.background
+    radius: card.dock.styled ? width / 2 : Math.min(10, Commons.Style.cornerRadius + 2)
+    color: closeMouse.containsMouse ? Commons.Color.urgent : Commons.Color.popups.background
     border.width: card.dock.styled ? 0 : 1
-    border.color: Util.alpha(Color.popups.text, 0.4)
+    border.color: Commons.Util.alpha(Commons.Color.popups.text, 0.4)
 
     Text {
       textFormat: Text.PlainText
       anchors.centerIn: parent
       text: "×"
-      color: Color.popups.text
+      color: Commons.Color.popups.text
       font.family: card.dock.fontFamily
-      font.pixelSize: Style.fontPx(1.1)
+      font.pixelSize: Commons.Style.fontPx(1.1)
     }
 
     MouseArea {

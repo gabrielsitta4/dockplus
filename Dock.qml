@@ -326,15 +326,18 @@ Item {
 
   property var iconIndex: ({})
   property var pendingIconIndex: ({})
+  property int iconsRevision: 0
+  readonly property string userIconsPath: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/icons/"
 
   function resolveIcon(name) {
     var value = String(name || "")
     if (value.length === 0) return ""
     if (value.indexOf("file://") === 0 || value.indexOf("image://") === 0) return value
     if (value.charAt(0) === "/") return "file://" + value
+    var found = root.iconIndex[value]
+    if (found && found.indexOf(root.userIconsPath) === 0) return "file://" + found + "?theme=" + root.iconsRevision
     var themed = Quickshell.iconPath(value, true)
     if (themed) return themed
-    var found = root.iconIndex[value]
     return found ? "file://" + found : ""
   }
 
@@ -655,6 +658,17 @@ Item {
     stdout: SplitParser { onRead: function(line) { root.indexIconLine(line) } }
     onStarted: root.pendingIconIndex = ({})
     onExited: root.iconIndex = root.pendingIconIndex
+  }
+
+  FileView {
+    path: Quickshell.env("HOME") + "/.local/state/omarchy/current/icons.revision"
+    watchChanges: true
+    printErrors: false
+    onFileChanged: reload()
+    onLoaded: {
+      root.iconsRevision++
+      iconIndexDebounce.restart()
+    }
   }
 
   Timer {
